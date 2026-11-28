@@ -19,7 +19,7 @@
         app:showAsAction="always" />
     <item
         android:id="@+id/itemPlanner"
-        android:icon="@drawable/baseline_menu_book_24"
+        android:icon="@drawable/baseline_edit_calendar_24"
         android:title="Planner"
         app:showAsAction="always" />
 </menu>
