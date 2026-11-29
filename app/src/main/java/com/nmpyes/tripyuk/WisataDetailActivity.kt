@@ -3,10 +3,13 @@ package com.nmpyes.tripyuk
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.snackbar.Snackbar
 import com.nmpyes.tripyuk.databinding.ActivityWisataDetailBinding
 import com.squareup.picasso.Picasso
 
@@ -23,6 +26,7 @@ class WisataDetailActivity : AppCompatActivity() {
 
         val destinasi = intent.getSerializableExtra(DESTINASI) as Destinasi
         setSupportActionBar(binding.toolbar)
+        supportActionBar?.title = destinasi.nama
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         val url = Global.URL + "images/" + destinasi.image_url
@@ -57,5 +61,19 @@ class WisataDetailActivity : AppCompatActivity() {
                 startActivity(shareIntent)
             }
         }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.toolbar_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when(item.itemId){
+            android.R.id.home -> {
+                finish()
+            }
+        }
+        return true
     }
 }

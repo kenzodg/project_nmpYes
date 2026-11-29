@@ -6,80 +6,96 @@
     android:layout_height="match_parent"
     tools:context=".HomeFragment">
 
-    <TextView
-        android:id="@+id/txtJudul"
-        android:layout_width="wrap_content"
-        android:layout_height="52dp"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="30dp"
-        android:fontFamily="sans-serif-black"
-        android:text="TripYuk!"
-        android:textSize="34sp" />
-
-    <TextView
-        android:id="@+id/txtSlogan"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="80dp"
-        android:fontFamily="serif"
-        android:text="Jelajahi destinasi wisata Indonesia!" />
-
-    <TextView
-        android:id="@+id/txtPopuler"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="120dp"
-        android:fontFamily="sans-serif"
-        android:text="Destinasi Populer" />
-
-    <TextView
-        android:id="@+id/textView16"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="460dp"
-        android:text="Rekomendasi" />
-
-    <TextView
-        android:id="@+id/txtPopuler2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="350dp"
-        android:fontFamily="sans-serif"
-        android:text="Ayo Planning Perjalananmu" />
-
-    <TextView
-        android:id="@+id/txtPopuler3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="375dp"
-        android:fontFamily="sans-serif"
-        android:text="Rencanakan liburan ke destinasi wisata impianmu"
-        android:textSize="12sp" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recViewPopuler"
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="150dp"
-        android:layout_marginBottom="400dp" />
+        android:layout_height="match_parent">
 
-    <Button
-        android:id="@+id/btnPlanning"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="30dp"
-        android:layout_marginTop="400dp"
-        android:text="Buat Rencana" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="20dp"
+            android:paddingBottom="0dp">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recRekomen"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="490dp"
-        android:layout_marginBottom="100dp" />
+            <TextView
+                android:id="@+id/txtJudul"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginLeft="0dp"
+                android:layout_marginTop="0dp"
+                android:fontFamily="sans-serif-black"
+                android:text="TripYuk!"
+                android:textSize="34sp" />
+
+            <TextView
+                android:id="@+id/txtSlogan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginLeft="0dp"
+                android:layout_marginTop="4dp"
+                android:fontFamily="serif"
+                android:text="Jelajahi destinasi wisata Indonesia!" />
+
+            <TextView
+                android:id="@+id/txtPopuler"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginLeft="0dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="sans-serif"
+                android:text="Destinasi Populer" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recViewPopuler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp" />
+
+            <TextView
+                android:id="@+id/txtPopuler2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="sans-serif"
+                android:text="Ayo Planning Perjalananmu" />
+
+            <TextView
+                android:id="@+id/txtPopuler3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:fontFamily="sans-serif"
+                android:text="Rencanakan liburan ke destinasi wisata impianmu"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnPlanning"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:text="Buat Rencana" />
+
+            <TextView
+                android:id="@+id/textView16"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:text="Rekomendasi" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recRekomen"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:paddingBottom="100dp" />
+        </LinearLayout>
+    </ScrollView>
+
 </FrameLayout>

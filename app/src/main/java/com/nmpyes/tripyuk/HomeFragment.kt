@@ -45,11 +45,15 @@ class HomeFragment : Fragment() {
             val viewPager = requireActivity().findViewById<ViewPager2>(R.id.viewPager)
             viewPager.currentItem = 3
         }
+        loadDestinasi()
     }
 
-    override fun onResume() {
-        super.onResume()
-
+//    override fun onResume() {
+//        super.onResume()
+//
+//
+//    }
+    fun loadDestinasi(){
         val shared = requireActivity().getSharedPreferences(Global.SHARED_FILE, Context.MODE_PRIVATE)
         val userId = shared.getInt(Global.USER_ID, 0)
 
@@ -77,13 +81,17 @@ class HomeFragment : Fragment() {
     }
 
     fun updateList(){
+        val acakDestinasi = destinasiList.shuffled()
+        val listPopuler = ArrayList(acakDestinasi.take(5))
+        val listRekomendasi = ArrayList(acakDestinasi.drop(5).take(7))
+
         binding.recViewPopuler.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false)
         binding.recViewPopuler.setHasFixedSize(true)
-        binding.recViewPopuler.adapter = PopulerAdapter(destinasiList)
+        binding.recViewPopuler.adapter = PopulerAdapter(listPopuler)
 
         binding.recRekomen.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false)
         binding.recRekomen.setHasFixedSize(true)
-        binding.recRekomen.adapter = DestinasiAdapter(destinasiList)
+        binding.recRekomen.adapter = DestinasiAdapter(listRekomendasi)
     }
 
 //    companion object {

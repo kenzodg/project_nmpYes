@@ -79,18 +79,14 @@
                         android:layout_marginTop="10dp"
                         android:text="Tanggal Perjalanan" />
 
-                    <com.google.android.material.textfield.TextInputLayout
+                    <EditText
+                        android:id="@+id/txtTanggal"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        app:endIconDrawable="@drawable/baseline_calendar_month_24"
-                        app:endIconMode="custom">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/txtTanggal"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:hint="Pilih tanggal" />
-                    </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:ems="10"
+                        android:hint="Pilih tanggal"
+                        android:inputType="text" />
 
                     <TextView
                         android:id="@+id/textView11"
@@ -109,6 +105,7 @@
                             android:id="@+id/rdbSendiri"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:checked="true"
                             android:minHeight="48dp"
                             android:text="Sendiri"
                             android:textSize="15sp" />
@@ -130,6 +127,12 @@
                             android:textSize="15sp" />
 
                     </RadioGroup>
+
+                    <CheckBox
+                        android:id="@+id/checkMenginap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Menginap" />
 
                     <TextView
                         android:id="@+id/textView12"
@@ -163,10 +166,12 @@
                 android:id="@+id/textView14"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
                 android:layout_marginTop="20dp"
-                android:text="Rencana Perjalanan Saya" />
+                android:text="Rencana Perjalanan" />
 
             <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recRencana"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
