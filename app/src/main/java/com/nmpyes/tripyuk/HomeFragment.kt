@@ -22,14 +22,6 @@ class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
     private var destinasiList: ArrayList<Destinasi> = ArrayList()
 
-//    override fun onCreate(savedInstanceState: Bundle?) {
-//        super.onCreate(savedInstanceState)
-//        arguments?.let {
-//            param1 = it.getString(ARG_PARAM1)
-//            param2 = it.getString(ARG_PARAM2)
-//        }
-//    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -48,11 +40,6 @@ class HomeFragment : Fragment() {
         loadDestinasi()
     }
 
-//    override fun onResume() {
-//        super.onResume()
-//
-//
-//    }
     fun loadDestinasi(){
         val shared = requireActivity().getSharedPreferences(Global.SHARED_FILE, Context.MODE_PRIVATE)
         val userId = shared.getInt(Global.USER_ID, 0)
@@ -93,23 +80,4 @@ class HomeFragment : Fragment() {
         binding.recRekomen.setHasFixedSize(true)
         binding.recRekomen.adapter = DestinasiAdapter(listRekomendasi)
     }
-
-//    companion object {
-//        /**
-//         * Use this factory method to create a new instance of
-//         * this fragment using the provided parameters.
-//         *
-//         * @param param1 Parameter 1.
-//         * @param param2 Parameter 2.
-//         * @return A new instance of fragment HomeFragment.
-//         */
-//        @JvmStatic
-//        fun newInstance(param1: String, param2: String) =
-//            HomeFragment().apply {
-//                arguments = Bundle().apply {
-//                    putString(ARG_PARAM1, param1)
-//                    putString(ARG_PARAM2, param2)
-//                }
-//            }
-//    }
 }
