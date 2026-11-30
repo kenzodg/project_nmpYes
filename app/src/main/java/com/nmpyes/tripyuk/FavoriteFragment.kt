@@ -36,7 +36,7 @@ class FavoriteFragment : Fragment() {
         val userId = shared.getInt(Global.USER_ID, 0)
 
         val q = Volley.newRequestQueue(activity)
-        val url = Global.BASE_URL + "get_destinasi.php"
+        val url = Global.URL + "get_destinasi.php"
         val stringRequest = object : StringRequest(
             Request.Method.POST, url,
             Response.Listener {
