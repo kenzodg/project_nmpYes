@@ -61,7 +61,7 @@ class LoginActivity : AppCompatActivity() {
                 }
             }, Response.ErrorListener{
                 Log.e("apiresult", it.message.toString())
-                Toast.makeText(this, "Gagal Terhubung ke Server", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, it.toString(), Toast.LENGTH_LONG).show()
             }
         ){
             override fun getParams() = hashMapOf(

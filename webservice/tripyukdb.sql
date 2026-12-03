@@ -1,3 +1,15 @@
+-- Jalankan file ini langsung (tidak perlu membuat atau memilih database dulu).
+-- Database tripyukdb dan semua tabelnya akan dibuat ulang dari awal.
+CREATE DATABASE IF NOT EXISTS tripyukdb;
+USE tripyukdb;
+
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS rencana;
+DROP TABLE IF EXISTS favorit;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS destinasi;
+SET FOREIGN_KEY_CHECKS = 1;
+
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
