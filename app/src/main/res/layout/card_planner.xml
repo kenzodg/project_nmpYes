@@ -34,35 +34,40 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="5dp"
                 android:layout_marginTop="5dp"
-                android:text="Nama" />
+                android:text="Nama"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/txtTanggal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="5dp"
-                android:text="Tanggal" />
+                android:text="Tanggal"
+                android:textStyle="italic" />
 
             <TextView
                 android:id="@+id/txtDestinasi"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="5dp"
-                android:text="Destinasi" />
+                android:text="Destinasi"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/txtJenis"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="5dp"
-                android:text="Jenis" />
+                android:text="Jenis"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/txtCatatan"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="5dp"
-                android:text="Catatan" />
+                android:text="Catatan"
+                android:textStyle="normal" />
 
             <FrameLayout
                 android:layout_width="match_parent"

@@ -70,7 +70,6 @@ class FavoriteFragment : Fragment() {
 
     fun updateList() {
         binding.recViewFavorit.layoutManager = LinearLayoutManager(activity)
-        binding.recViewFavorit.setHasFixedSize(true)
-        binding.recViewFavorit.adapter = DestinasiAdapter(favoritList, true)
+        binding.recViewFavorit.adapter = ExploreAdapter(favoritList, true)
     }
 }

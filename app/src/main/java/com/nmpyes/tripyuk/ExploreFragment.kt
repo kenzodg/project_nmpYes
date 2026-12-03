@@ -33,7 +33,6 @@ class ExploreFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // cari destinasi saat tombol Enter ditekan (Week 6)
         binding.txtSearch.setOnKeyListener { v, keyCode, event ->
             if (keyCode == KeyEvent.KEYCODE_ENTER) {
                 loadDestinasi()
@@ -82,7 +81,6 @@ class ExploreFragment : Fragment() {
 
     fun updateList() {
         binding.recViewExplore.layoutManager = LinearLayoutManager(activity)
-        binding.recViewExplore.setHasFixedSize(true)
-        binding.recViewExplore.adapter = DestinasiAdapter(destinasiList)
+        binding.recViewExplore.adapter = ExploreAdapter(destinasiList)
     }
 }

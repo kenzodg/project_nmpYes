@@ -85,6 +85,7 @@ class RencanaAdapter(val rencanaList: ArrayList<Rencana>): RecyclerView.Adapter<
             Request.Method.POST, url, Response.Listener{
                 Log.d("apiresult", it)
                 rencanaList.removeAt(position)
+                notifyDataSetChanged()
                 Toast.makeText(holder.itemView.context, "Rencana berhasil dihapus", Toast.LENGTH_SHORT).show()
             },
             Response.ErrorListener{

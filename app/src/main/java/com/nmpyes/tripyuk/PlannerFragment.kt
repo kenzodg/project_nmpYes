@@ -74,6 +74,19 @@ class PlannerFragment : Fragment() {
         val adapter = ArrayAdapter(requireActivity(), android.R.layout.simple_spinner_item, destinasiList)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spinnerDestinasi.adapter = adapter
+
+        val shared = requireActivity().getSharedPreferences(Global.SHARED_FILE, Context.MODE_PRIVATE)
+        val namaDestinasi = shared.getString("TEMP_PLANNER", "")
+
+        if (!namaDestinasi.isNullOrEmpty()) {
+            for (i in destinasiList.indices) {
+                if (destinasiList[i].nama == namaDestinasi) {
+                    binding.spinnerDestinasi.setSelection(i)
+                    break
+                }
+            }
+            shared.edit().remove("TEMP_PLANNER").apply()
+        }
     }
 
     fun updateList(){

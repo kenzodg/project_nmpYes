@@ -66,7 +66,7 @@ class DestinasiAdapter (val destinasiList: ArrayList<Destinasi>, val modeFavorit
                             if(modeFavorit && statusBaru == 0){
                                 destinasiList.removeAt(position)
                             }
-
+                            notifyDataSetChanged()
                         }
                     },Response.ErrorListener{
                         Log.e("apiresult", it.message.toString())

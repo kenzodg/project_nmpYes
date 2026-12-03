@@ -6,9 +6,20 @@
     android:layout_height="match_parent"
     tools:context=".ExploreFragment">
 
+    <TextView
+        android:id="@+id/textView17"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="25dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Explore Destinasi"
+        android:textSize="34sp" />
+
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
         android:padding="10dp"
         app:endIconDrawable="@drawable/baseline_search_24"
         app:endIconMode="custom">
@@ -24,6 +35,6 @@
         android:id="@+id/recViewExplore"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="90dp"
-        android:layout_marginBottom="100dp" />
+        android:layout_marginTop="150dp"
+        android:paddingBottom="100dp" />
 </FrameLayout>

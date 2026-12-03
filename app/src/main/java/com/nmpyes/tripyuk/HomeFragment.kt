@@ -21,6 +21,8 @@ import org.json.JSONObject
 class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
     private var destinasiList: ArrayList<Destinasi> = ArrayList()
+    private var listPopuler: ArrayList<Destinasi> = ArrayList()
+    private var listRekomen: ArrayList<Destinasi> = ArrayList()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,6 +39,16 @@ class HomeFragment : Fragment() {
             val viewPager = requireActivity().findViewById<ViewPager2>(R.id.viewPager)
             viewPager.currentItem = 3
         }
+
+        binding.recViewPopuler.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false)
+        binding.recViewPopuler.adapter = DestinasiAdapter(listPopuler)
+
+        binding.recRekomen.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false)
+        binding.recRekomen.adapter = DestinasiAdapter(listRekomen)
+    }
+
+    override fun onResume() {
+        super.onResume()
         loadDestinasi()
     }
 
@@ -68,16 +80,32 @@ class HomeFragment : Fragment() {
     }
 
     fun updateList(){
-        val acakDestinasi = destinasiList.shuffled()
-        val listPopuler = ArrayList(acakDestinasi.take(5))
-        val listRekomendasi = ArrayList(acakDestinasi.drop(5).take(7))
-
-        binding.recViewPopuler.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false)
-        binding.recViewPopuler.setHasFixedSize(true)
-        binding.recViewPopuler.adapter = PopulerAdapter(listPopuler)
-
-        binding.recRekomen.layoutManager = LinearLayoutManager(activity, LinearLayoutManager.HORIZONTAL, false)
-        binding.recRekomen.setHasFixedSize(true)
-        binding.recRekomen.adapter = DestinasiAdapter(listRekomendasi)
+        if (listPopuler.isEmpty()) {
+            val acakDestinasi = destinasiList.shuffled()
+            for (i in 0 until acakDestinasi.size) {
+                if (i < 5) {
+                    listPopuler.add(acakDestinasi[i])
+                } else if (i < 12) {
+                    listRekomen.add(acakDestinasi[i])
+                }
+            }
+            binding.recViewPopuler.adapter?.notifyDataSetChanged()
+            binding.recRekomen.adapter?.notifyDataSetChanged()
+        }else {
+            for (baru in destinasiList) {
+                for (d in listPopuler) {
+                    if (d.id == baru.id) {
+                        d.is_favorit = baru.is_favorit
+                    }
+                }
+                for (d in listRekomen) {
+                    if (d.id == baru.id) {
+                        d.is_favorit = baru.is_favorit
+                    }
+                }
+            }
+            binding.recViewPopuler.adapter?.notifyDataSetChanged()
+            binding.recRekomen.adapter?.notifyDataSetChanged()
+        }
     }
 }

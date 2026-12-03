@@ -1,5 +1,7 @@
 package com.nmpyes.tripyuk
 
+import android.content.Context
+import android.content.Intent
 import androidx.fragment.app.Fragment
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -40,6 +42,30 @@ class MainActivity : AppCompatActivity() {
                 else -> 0
             }
             true
+        }
+
+        if (intent.getBooleanExtra("BUKA_PLANNER", false)){
+            val namaDestinasi = intent.getStringExtra("NAMA_DESTINASI") ?: ""
+            val shared = getSharedPreferences(Global.SHARED_FILE, Context.MODE_PRIVATE)
+            shared.edit().putString("TEMP_PLANNER", namaDestinasi).apply()
+
+            binding.viewPager.currentItem = 3
+        }
+
+        binding.toolLogout.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.itemLogout -> {
+                    val shared = getSharedPreferences(Global.SHARED_FILE, MODE_PRIVATE)
+                    shared.edit().remove(Global.USER_ID).apply()
+
+                    val intent = Intent(this, LoginActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(intent)
+                    finish()
+                    true
+                }
+                else -> false
+            }
         }
     }
 }

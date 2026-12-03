@@ -17,6 +17,16 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val shared: SharedPreferences = getSharedPreferences(Global.SHARED_FILE, MODE_PRIVATE)
+        val userId = shared.getInt(Global.USER_ID, -1)
+
+        if (userId != -1) {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            finish()
+            return
+        }
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

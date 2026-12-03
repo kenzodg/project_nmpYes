@@ -7,7 +7,7 @@
 
     <androidx.cardview.widget.CardView
         android:layout_width="250dp"
-        android:layout_height="wrap_content"
+        android:layout_height="210dp"
         android:layout_marginStart="6dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="6dp"
@@ -38,17 +38,20 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="2dp"
-                    android:text="TITLE" />
+                    android:text="TITLE"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/txtLokasi"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="2dp"
-                    android:text="Lokasi" />
+                    android:text="Lokasi"
+                    android:textStyle="normal" />
 
                 <Button
                     android:id="@+id/btnDetail"
+                    style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
