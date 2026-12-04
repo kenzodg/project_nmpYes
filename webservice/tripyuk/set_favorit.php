@@ -2,7 +2,7 @@
     header("Access-Control-Allow-Origin: *");
     header("Content-Type: application/json; charset=utf-8");
     try {
-        $c = new mysqli("localhost", "root", "", "tripyukdb");
+        $c = new mysqli("127.0.0.1", "root", "", "tripyukdb");
     } catch (Exception $e) {
         $info = array(
             "result" => "ERROR",

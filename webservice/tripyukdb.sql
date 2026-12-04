@@ -1,5 +1,3 @@
--- Jalankan file ini langsung (tidak perlu membuat atau memilih database dulu).
--- Database tripyukdb dan semua tabelnya akan dibuat ulang dari awal.
 CREATE DATABASE IF NOT EXISTS tripyukdb;
 USE tripyukdb;
 
@@ -10,34 +8,9 @@ DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS destinasi;
 SET FOREIGN_KEY_CHECKS = 1;
 
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 03:26 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
-
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-
---
--- Database: `tripyukdb`
---
-
--- --------------------------------------------------------
-
---
--- Table structure for table `destinasi`
---
 
 CREATE TABLE `destinasi` (
   `id` int(11) NOT NULL,
@@ -48,10 +21,6 @@ CREATE TABLE `destinasi` (
   `image_url` varchar(255) NOT NULL,
   `harga_tiket` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `destinasi`
---
 
 INSERT INTO `destinasi` (`id`, `nama`, `lokasi`, `kategori`, `deskripsi`, `image_url`, `harga_tiket`) VALUES
 (1, 'Candi Borobudur', 'Magelang, Jawa Tengah', 'Budaya', 'Candi Buddha terbesar di dunia yang terkenal dengan arsitektur megah dan relief bersejarah. Dibangun pada abad ke-8 dan ke-9.', 'borobudur.jpg', 50000),
@@ -77,31 +46,15 @@ INSERT INTO `destinasi` (`id`, `nama`, `lokasi`, `kategori`, `deskripsi`, `image
 (27, 'Tugu Pahlawan', 'Surabaya, Jawa Timur', 'Budaya', 'Monumen setinggi 41 meter untuk mengenang pertempuran 10 November 1945 di Surabaya.', 'tugupahlawan.jpg', 8000),
 (28, 'Pantai Kuta', 'Badung, Bali', 'Pantai', 'Pantai terkenal di Bali dengan hamparan pasir putih, ombak yang cocok untuk belajar berselancar, serta pemandangan matahari terbenam yang indah. Kawasan sekitarnya juga memiliki banyak pilihan restoran, pusat perbelanjaan, dan hiburan.', 'kuta.jpg', 0);
 
--- --------------------------------------------------------
-
---
--- Table structure for table `favorit`
---
-
 CREATE TABLE `favorit` (
   `user_id` int(11) NOT NULL,
   `destinasi_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `favorit`
---
-
 INSERT INTO `favorit` (`user_id`, `destinasi_id`) VALUES
 (2, 4),
 (2, 5),
 (2, 22);
-
--- --------------------------------------------------------
-
---
--- Table structure for table `rencana`
---
 
 CREATE TABLE `rencana` (
   `id` int(11) NOT NULL,
@@ -114,20 +67,10 @@ CREATE TABLE `rencana` (
   `catatan` text NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `rencana`
---
-
 INSERT INTO `rencana` (`id`, `user_id`, `destinasi_id`, `nama_perjalanan`, `tanggal`, `jenis`, `menginap`, `catatan`) VALUES
 (4, 2, 1, 'libur natal', '2026-12-25', 'Keluarga', 1, 'Liburan 2026'),
 (5, 2, 18, 'Libur tahun Baru', '2027-01-02', 'Keluarga', 1, 'Tahun baru 2027'),
 (6, 2, 3, 'Liburan', '2026-12-02', 'Sendiri', 1, 'ke bromo');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `users`
---
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
@@ -136,85 +79,38 @@ CREATE TABLE `users` (
   `password` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `users`
---
-
 INSERT INTO `users` (`id`, `email`, `nama`, `password`) VALUES
 (2, 'testing@gmail.com', 'testing', 'a123');
 
---
--- Indexes for dumped tables
---
-
---
--- Indexes for table `destinasi`
---
 ALTER TABLE `destinasi`
   ADD PRIMARY KEY (`id`);
 
---
--- Indexes for table `favorit`
---
 ALTER TABLE `favorit`
   ADD PRIMARY KEY (`user_id`,`destinasi_id`),
   ADD KEY `destinasi_id` (`destinasi_id`);
 
---
--- Indexes for table `rencana`
---
 ALTER TABLE `rencana`
   ADD PRIMARY KEY (`id`),
   ADD KEY `user_id` (`user_id`),
   ADD KEY `destinasi_id` (`destinasi_id`);
 
---
--- Indexes for table `users`
---
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`);
 
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `destinasi`
---
 ALTER TABLE `destinasi`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
---
--- AUTO_INCREMENT for table `rencana`
---
 ALTER TABLE `rencana`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
---
--- AUTO_INCREMENT for table `users`
---
 ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
---
--- Constraints for dumped tables
---
-
---
--- Constraints for table `favorit`
---
 ALTER TABLE `favorit`
   ADD CONSTRAINT `favorit_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `favorit_ibfk_2` FOREIGN KEY (`destinasi_id`) REFERENCES `destinasi` (`id`) ON DELETE CASCADE;
 
---
--- Constraints for table `rencana`
---
 ALTER TABLE `rencana`
   ADD CONSTRAINT `rencana_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `rencana_ibfk_2` FOREIGN KEY (`destinasi_id`) REFERENCES `destinasi` (`id`) ON DELETE CASCADE;
 COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
