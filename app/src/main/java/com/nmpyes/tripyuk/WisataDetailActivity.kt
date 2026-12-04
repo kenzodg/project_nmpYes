@@ -125,7 +125,7 @@ class WisataDetailActivity : AppCompatActivity() {
                     item.setIcon(R.drawable.baseline_favorite_24)
                     Toast.makeText(this, "Ditambahkan ke Favorit", Toast.LENGTH_SHORT).show()
                 }else{
-                    item.setIcon(R.drawable.baseline_favorite_24)
+                    item.setIcon(R.drawable.baseline_favorite_border_24)
                     Toast.makeText(this, "Dihapus dari Favorit", Toast.LENGTH_SHORT).show()
                 }
             },
